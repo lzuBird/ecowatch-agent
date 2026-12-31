@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECOWatch Agent | Operations Console</title><link rel="stylesheet" href="./src/style.css"></head>
+<body><header><div class="frame"><a class="brand" href="./"><span aria-hidden="true">◉</span> ECOWatch Agent</a><a href="https://lzubird.github.io/ecowatch-ai/">Open legacy GIS lab ↗</a></div></header>
+<main class="frame">
+  <section class="intro"><p class="eyebrow">PRECIPITATION INTELLIGENCE</p><h1>Environmental operations</h1><p>Screen historical precipitation, challenge the evidence, and route findings to a human reviewer.</p></section>
+  <section class="card controls" aria-label="Task setup">
+    <label>Scenario<select id="scenario"></select></label>
+    <label>Workflow<select id="mode"><option value="multi">Deterministic multi-agent</option><option value="single">Single-pass baseline</option><option value="llm">LLM-assisted multi-agent</option></select></label>
+    <button id="run" class="primary">Run workflow</button>
+    <button id="demo" title="Pauses at a real checkpoint">Run and pause before verification</button>
+  </section>
+  <section class="card" id="task-box" hidden><label for="task">Natural-language task · historical reanalysis</label>
+    <textarea id="task" maxlength="900" rows="3">Compare rainfall and look for nearby exceedances at 30.32,120.08 and 30.28,120.13 from 2026-07-01 to 2026-07-15. Use a threshold of 45 mm.</textarea>
+    <p>Include 1–5 latitude,longitude pairs and two ISO dates spanning 5–31 days. The task is sent to your configured provider only in LLM-assisted mode. The static demo uses a labelled rule fallback.</p>
+  </section>
+  <p id="status" role="status">No task selected.</p>
+  <section class="card flow"><div class="head"><div><h2>Execution graph</h2><p>Orchestrator dispatches tools and records every transition.</p></div><strong id="state">IDLE</strong></div>
+    <ol id="graph" aria-label="Execution stages"></ol><div class="flow-foot"><span>Verification may return work to Analysis.</span><div><button id="resume" hidden>Resume checkpoint</button> <button id="retry" hidden>Retry failed run</button></div></div>
+  </section>
+  <section class="card" id="planning-card" hidden><h2>Task and execution plan</h2><div id="plan"></div></section>
+  <div class="columns">
+    <section class="card"><div class="head"><div><h2>Decision report</h2><p id="run-id">Awaiting a run</p></div><button id="export" disabled>Export trace JSON</button></div><div id="report"><p>Findings appear after the workflow reaches review.</p></div>
+    <form id="review" hidden><label for="note">Reviewer note</label><textarea id="note" required maxlength="800" placeholder="Record why you approve or reject this finding."></textarea>
+    <div><button class="primary" type="submit" value="approve">Approve report</button> <button type="submit" value="reject">Reject report</button></div></form>
+    </section>
+    <section class="card"><div class="head"><div><h2>Agent messages</h2><p>Dispatch, tool results, verification and review</p></div></div><ol id="events" aria-label="Agent messages"></ol></section>
+  </div>
+  <section class="card"><h2>Evidence and provenance</h2><p>Observed source values, canonical record IDs and independent verification results.</p>
+    <div id="evidence"></div></section>
+  <footer>Research demonstration. Use local observation and human judgment before acting on a finding.</footer>
+</main><script type="module" src="./src/ui.mjs"></script></body></html>

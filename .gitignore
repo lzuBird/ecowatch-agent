@@ -1,0 +1,5 @@
+.env
+.env.*
+*.gguf
+node_modules/
+work/
