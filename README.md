@@ -28,7 +28,13 @@ The public GitHub Pages demo runs deterministic planning because Pages serves st
 | `ECOWATCH_LLM_BUDGET` | Maximum provider calls for the lifetime of one server process, default 12, hard cap 100 |
 | `ECOWATCH_LLM_INPUT_USD_PER_M` / `ECOWATCH_LLM_OUTPUT_USD_PER_M` | Optional tariffs for estimates from actual provider usage. Unspecified estimates are displayed as unavailable |
 
-Example in PowerShell after starting a local structured-output server. The alias here assumes llama.cpp was started with `--alias ecowatch-qwen`.
+Example local server command after obtaining llama.cpp and the Qwen GGUF linked in the disclosure:
+
+```text
+llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf --alias ecowatch-qwen -c 2048 -np 1 -t 6 --host 127.0.0.1 --port 8093
+```
+
+In another PowerShell window, start the application from the project directory:
 
 ```powershell
 $env:ECOWATCH_LLM_BASE='http://127.0.0.1:8093/v1'
@@ -36,7 +42,7 @@ $env:ECOWATCH_LLM_MODEL='ecowatch-qwen'
 node serve.cjs
 ```
 
-The browser submits the task to its own Node origin. The provider receives the task and a minimal scope summary. A bounded model call can select statistical screening or add spatial adjacency, and can set a permitted screening threshold. Coordinates and dates come from explicit user input. The executor accepts only the validated tool sequence. Missing model configuration, invalid model output, timeouts and budget exhaustion lead to a labelled rule fallback.
+The browser submits the task to its own Node origin. The provider receives the task and a minimal scope summary. A bounded model call selects statistical screening or adds spatial adjacency. The model proposes a threshold, which the executor grounds in the explicit task threshold or the 45 mm default. Coordinate values cannot become thresholds. Coordinates and dates come from explicit task input. The executor accepts only a validated, compiled tool sequence. Missing model configuration, invalid model output, timeouts and budget exhaustion lead to a labelled rule fallback.
 
 The [existing EcoWatch GIS lab](https://lzubird.github.io/ecowatch-ai/) remains accessible from the console, with its original imagery, classification and change features. The Agent codebase runs independently.
 
@@ -59,3 +65,4 @@ For the Chromium test set `CHROMIUM` to the browser executable if it is outside 
 - [Deployment and checklist](docs/DEPLOYMENT.md)
 - [Devpost story](docs/DEVPOST.md)
 - [Three-minute walkthrough script](docs/DEMO_SCRIPT.md)
+- [Captioned recording](https://lzubird.github.io/ecowatch-agent/docs/demo.mp4)
