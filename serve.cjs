@@ -11,7 +11,8 @@ function json(res,status,value){
   res.end(JSON.stringify(value));
 }
 const server=http.createServer(async(req,res)=>{
-  const url=new URL(req.url,'http://localhost');
+  let url;
+  try{url=new URL(req.url,'http://localhost');}catch{return json(res,400,{error:'Invalid request target.'});}
   if(url.pathname==='/api/plan'){
     if(req.method!=='POST'||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return json(res,405,{error:'JSON POST required.'});
     const localNames=['localhost','127.0.0.1','[::1]'];
