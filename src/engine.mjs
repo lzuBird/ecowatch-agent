@@ -1,6 +1,6 @@
 import { acquire, Fault, CASES } from './sources.mjs';
 import { normalize, analyze, verify, decide } from './agents.mjs';
-import { scope, rulePlan, checkPlan } from './plan.mjs';
+import { scope, rulePlan, compileProposal } from './plan.mjs';
 
 export const STEPS = ['planning','data','analysis','verification','decision','review'];
 const terminal = ['approved','rejected','blocked','failed'];
@@ -81,7 +81,9 @@ export async function execute(run, save=()=>{}, {timeout=['live','custom'].inclu
             save(run);
             try {
               const result=await tool(actor(step),'model.generate-plan',signal=>planner(run.task,signal),log,45000);
-              run.plan={...checkPlan(result.plan,run.study),origin:'llm',telemetry:result.telemetry};
+              const plan=compileProposal(result.proposal,run.study,run.task);
+              const thresholdGrounded=plan.thresholdMm!==result.proposal.thresholdMm;
+              run.plan={...plan,origin:'llm',proposal:result.proposal,thresholdGrounded,telemetry:result.telemetry};
             } catch(error) {
               run.plan={...rulePlan(run.task,run.study),origin:'rules-fallback',cause:error.message,telemetry:error.telemetry??null};
             }

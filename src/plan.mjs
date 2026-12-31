@@ -28,19 +28,16 @@ export function scope(task) {
   return {start:dates[0],end:dates[1],days,stations:Object.fromEntries(points.map((p,i)=>['site-'+(i+1),p]))};
 }
 
-const required=['archive.acquire','precipitation.screen','verify.independent','decision.review'];
 function selectedTools(spatial){
-  return spatial?[...required.slice(0,2),'spatial.adjacency',...required.slice(2)]:[...required];
+  return PLAN_TOOLS.filter(tool=>spatial||tool!=='spatial.adjacency');
 }
-export const planSchema={
+export const proposalSchema={
   type:'object', additionalProperties:false,
   properties:{
-    objective:{type:'string',enum:['precipitation-screen','spatial-screen']},
-    tools:{type:'array',items:{type:'string',enum:PLAN_TOOLS}},
-    thresholdMm:{type:'number'},
-    summary:{type:'string'}
+    profile:{type:'string',enum:['statistical','spatial']},
+    thresholdMm:{type:'number'}
   },
-  required:['objective','tools','thresholdMm','summary']
+  required:['profile','thresholdMm']
 };
 export function checkPlan(raw,study){
   if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).length!==4||
@@ -51,10 +48,22 @@ export function checkPlan(raw,study){
     raw.objective==='spatial-screen'&&Object.keys(study.stations).length<2)throw new Fault('Planner response failed the tool and policy contract.');
   return {objective:raw.objective,tools:[...raw.tools],thresholdMm:raw.thresholdMm,summary:raw.summary.trim()};
 }
+export function taskThreshold(task) {
+  const match=task.match(/(?:threshold|limit|阈值)\s*(?:of|[:=为])?\s*(\d+(?:\.\d+)?)\s*mm/i);
+  return match?Number(match[1]):45;
+}
+
+export function compileProposal(proposal,study,task){
+  if(!proposal||typeof proposal!=='object'||Object.keys(proposal).length!==2||
+    !['statistical','spatial'].includes(proposal.profile)||!Number.isFinite(proposal.thresholdMm)||
+    proposal.thresholdMm<1||proposal.thresholdMm>500)throw new Fault('Planner proposal failed the profile contract.');
+  const spatial=proposal.profile==='spatial';
+  return checkPlan({objective:spatial?'spatial-screen':'precipitation-screen',tools:selectedTools(spatial),
+    thresholdMm:taskThreshold(task),summary:spatial?'Screen precipitation and test adjacency among flags.':'Screen precipitation per site.'},study);
+}
 export function rulePlan(task,study=scope(task)){
   const spatial=Object.keys(study.stations).length>1&&/cluster|adjacen|nearby|spatial|compare|相邻|空间|聚集|对比/i.test(task);
-  const threshold=task.match(/(?:threshold|limit|阈值)\s*(?:of|[:=为])?\s*(\d+(?:\.\d+)?)\s*mm/i);
   return checkPlan({objective:spatial?'spatial-screen':'precipitation-screen',tools:selectedTools(spatial),
-    thresholdMm:threshold?Number(threshold[1]):45,
+    thresholdMm:taskThreshold(task),
     summary:spatial?'Screen site exceedances and evaluate proximity between flagged sites.':'Screen latest-day exceedances against site histories.'},study);
 }

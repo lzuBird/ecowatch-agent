@@ -76,6 +76,7 @@ function render() {
     $('plan').append(make('p',run.task));
     if(run.plan)$('plan').append(make('b',run.plan.origin),make('p',run.plan.summary),
       ...(run.plan.cause?[make('p',run.plan.cause)]:[]),
+      ...(run.plan.thresholdGrounded?[make('p','The threshold was grounded in the task or default policy. The model proposal is retained below.')]:[]),
       list('Structured plan and model usage',make('pre',JSON.stringify(run.plan,null,2))));
   }
   const report=run?.report, data=run?.evidence.panel;
