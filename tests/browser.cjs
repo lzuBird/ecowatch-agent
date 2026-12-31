@@ -123,7 +123,7 @@ async function main(){
       }
       assert.equal(await js('document.querySelector("#state").textContent'),'REVIEW');
       const planText=await js('document.querySelector("#plan").textContent');
-      if(process.env.ECOWATCH_EXPECT_LLM==='1')assert.match(planText,/\bllm\b/);
+      if(process.env.ECOWATCH_EXPECT_LLM==='1')assert.equal(await js('document.querySelector("#plan b")?.textContent'),'llm');
       else assert.match(planText,/rules-fallback|\bllm\b/);
       assert.match(await js('document.querySelector("#evidence").textContent'),/Open-Meteo/);
       if(recording)await js('document.querySelector("#plan details").open=true;document.querySelector("#planning-card").scrollIntoView({block:"center"})');

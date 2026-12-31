@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { calendar,scope,rulePlan,checkPlan } from '../src/plan.mjs';
+import { calendar,scope,rulePlan,checkPlan,compileProposal } from '../src/plan.mjs';
 import { createTask,execute } from '../src/engine.mjs';
 import { analyze,normalize,verify } from '../src/agents.mjs';
 
@@ -16,6 +16,11 @@ assert.throws(()=>checkPlan({...plan,tools:plan.tools.filter(x=>x!=='verify.inde
 assert.throws(()=>checkPlan({...plan,tools:['filesystem.read',...plan.tools]},study),/contract/);
 assert.throws(()=>checkPlan({...plan,thresholdMm:Infinity},study),/contract/);
 assert.throws(()=>checkPlan({...plan,url:'https://example.test'},study),/contract/);
+assert.deepEqual(compileProposal({profile:'spatial',thresholdMm:40},study,task).tools,plan.tools);
+assert.equal(compileProposal({profile:'spatial',thresholdMm:30.32},study,task).thresholdMm,40);
+assert.equal(compileProposal({profile:'spatial',thresholdMm:30.32},study,task.replace('threshold of 40 mm.','')).thresholdMm,45);
+assert.throws(()=>compileProposal({profile:'filesystem',thresholdMm:40},study,task),/contract/);
+assert.throws(()=>compileProposal({profile:'spatial',thresholdMm:40},scope(task.replace(' and 30.28,120.13','')),task),/contract/);
 assert.throws(()=>createTask(task,'single','llm'),/requires multi-agent/);
 for(const end of ['2026-07-05','2026-07-06','2026-07-31']){
   const window=scope(task.replace('2026-07-05',end));
