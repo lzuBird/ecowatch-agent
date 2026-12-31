@@ -1,0 +1,49 @@
+1
+00:00:00,000 --> 00:00:12,011
+ECOWatch Agent screens historical precipitation.
+Every decision remains inspectable and waits for human review.
+
+2
+00:00:12,011 --> 00:00:22,023
+This synthetic test intentionally corrupts the first Analysis result.
+We will pause just before independent verification.
+
+3
+00:00:22,325 --> 00:00:34,330
+The workflow has checkpointed after Data and Analysis.
+The newest dispatch and tool results appear on the right.
+
+4
+00:00:34,393 --> 00:00:46,395
+Reloading restores the verification checkpoint.
+The source panel and first analysis survive a browser refresh.
+
+5
+00:00:46,442 --> 00:01:00,448
+Verification found a mismatch at the ridge site.
+The Orchestrator rerouted the task and the second analysis passed.
+
+6
+00:01:00,449 --> 00:01:12,458
+The decision proposes WATCH and shows measurements and caveats.
+The reviewer checks the evidence and records a disposition.
+
+7
+00:01:12,505 --> 00:01:22,507
+Approval is now tied to the reviewer note in the trace.
+Export trace JSON includes source rows, messages and rejected evidence.
+
+8
+00:01:22,576 --> 00:01:36,577
+This natural-language task gives dates, coordinates and a rainfall threshold.
+The planner chooses from the allowed analytical tools.
+
+9
+00:01:39,260 --> 00:01:55,260
+The applied plan came from a real model call.
+The structured result and measured token usage are recorded in the plan.
+
+10
+00:01:55,261 --> 00:02:09,273
+The archive provenance identifies the request for each site.
+The verified report is historical screening, with human approval still required.

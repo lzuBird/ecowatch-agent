@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-31T07:17:02.913Z",
+  "state": "review",
+  "error": null,
+  "externalCalls": 3,
+  "source": "open-meteo:hangzhou:2026-07",
+  "risk": "LOW",
+  "rows": 45,
+  "verification": {
+    "ok": true,
+    "problems": [],
+    "checks": [
+      "raw provenance",
+      "panel integrity",
+      "independent signal calculation",
+      "row citations",
+      "independent geodesic graph"
+    ]
+  },
+  "requests": [
+    "https://archive-api.open-meteo.com/v1/archive?latitude=30.25&longitude=120.18&start_date=2026-07-01&end_date=2026-07-15&daily=precipitation_sum&precipitation_unit=mm&timezone=UTC",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=30.28&longitude=120.13&start_date=2026-07-01&end_date=2026-07-15&daily=precipitation_sum&precipitation_unit=mm&timezone=UTC",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=30.32&longitude=120.08&start_date=2026-07-01&end_date=2026-07-15&daily=precipitation_sum&precipitation_unit=mm&timezone=UTC"
+  ]
+}
